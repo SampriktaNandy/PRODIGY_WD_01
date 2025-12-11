@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lumora — Modern Lifestyle Store</title>
+
+    <style>
+        /* ---------- GENERAL ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background: #f4f6ff;
+            color: #222;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ---------- NAVBAR ---------- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 45px;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        nav .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #3342a6;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav ul li a {
+            font-size: 1rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #5a6dff;
+        }
+
+        /* ---------- HERO SECTION ---------- */
+        .hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(115deg, #b9c6ff, #e2e6ff, #d3ddff);
+        }
+
+        .hero h1 {
+            font-size: 3.3rem;
+            font-weight: 700;
+            color: #23285a;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-top: 10px;
+            opacity: 0.8;
+            animation: fadeInUp 1.3s ease;
+        }
+
+        .hero button {
+            margin-top: 25px;
+            padding: 14px 35px;
+            background: #3d49c2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            animation: fadeInUp 1.6s ease;
+        }
+
+        .hero button:hover {
+            background: #232f98;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ---------- ABOUT SECTION ---------- */
+        .about {
+            padding: 80px 50px;
+            background: white;
+        }
+
+        .about h2 {
+            font-size: 2.4rem;
+            color: #25306d;
+            margin-bottom:15px;
+        }
+
+        .about p {
+            font-size: 1.1rem;
+            max-width: 750px;
+            line-height: 1.7;
+            opacity: 0.85;
+            margin-bottom:20px;
+        }
+
+        /* ---------- PRODUCTS ---------- */
+        .products {
+            padding: 80px 50px;
+            background: #f1f3ff;
+        }
+
+        .products h2 {
+            font-size: 2.4rem;
+            color: #25306d;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.09);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            margin-top: 12px;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            margin-top: 6px;
+        }
+
+        /* ---------- CONTACT ---------- */
+        .contact {
+            padding: 20px 50px;
+            background: white;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 2.4rem;
+            margin-bottom: 15px;
+            color: #25306d;
+        }
+
+        .contact p {
+            opacity: 0.85;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+        }
+
+        .contact a {
+            font-weight: 600;
+            color: #3342c2;
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            padding: 18px;
+            text-align: center;
+            background: #eaefff;
+            color: #333;
+            margin-top: 30px;
+        }
+
+        /* ---------- MOBILE RESPONSIVE ---------- */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 25px;
+            }
+
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo">LUMORA</div>
+        <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+        <h1>Where Modern Style Meets Everyday Life</h1>
+        <p>Premium lifestyle essentials curated with soft aesthetics, timeless elegance, and comfort.</p>
+        <button onclick="scrollToProducts()">Explore Products</button>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about">
+        <h2>About Lumora</h2>
+        <p> At Lumora, we believe that a room should feel like you — warm, modern, and effortlessly aesthetic.
+            Our products are thoughtfully designed to blend style with everyday comfort, creating spaces that inspire calm, focus, and creativity.</p>
+
+
+
+        <p> We focus on minimal design, warm tones, and meaningful details so that every corner of your space feels curated and comforting.
+            Modern living meets personal expression — that’s the heart of Lumora.</p>
+            
+    </section>
+
+    <!-- PRODUCTS SECTION -->
+    <section class="products" id="products">
+        <h2>Our Featured Products</h2>
+
+        <div class="product-grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1621177555452-bedbe4c28879?q=80&w=685&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+                <h3>GlowDesk Lamp</h3>
+                <p>Soft ambient desk lamp perfect for work and late-night calm vibes.</p>
+            </div>
+
+            <div class="card">
+                <img src=https://images.unsplash.com/photo-1728238321467-24afdb67ed36?q=80&w=1460&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D>
+                <h3>Cushions</h3>
+                <p>Soft,cozy cushions that add warmth & comfort to any room.</p>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1452457005517-a0dd81caca2a?q=80&w=1095&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+                <h3>Minimal Wall Art</h3>
+                <p>Elegant decorative prints to elevate your workspace or bedroom.</p>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1558634470-5d0d472657e6?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+                <h3>Dream Catcher</h3>
+                <p>Dream Catcher designed to bring calm energy & soft beauty into your space.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact" id="contact">
+        <h2>Contact Us</h2>
+        <p>Have a question or collaboration idea?</p>
+        <p>Instagram: <strong>@lumora.studio</strong></p>
+
+        <p>Email: <a href="mailto:lumora.support@gmail.com">lumora.support@gmail.com</a></p>
+        <p>WhatsApp: <strong>+91 6243312990</strong>.</p>
+
+    </section>
+
+
+    <!-- JS -->
+    <script>
+        function scrollToProducts() {
+            document.getElementById("products").scrollIntoView({behavior: "smooth"});
+        }
+    </script>
+
+</body>
+</html>
